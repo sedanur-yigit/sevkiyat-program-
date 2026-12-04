@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sevkiyat Takip Programı | Giriş</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body class="login-page">
+<form class="login-card" id="login-form">
+<div class="login-symbol" aria-hidden="true">SP</div>
+<p class="eyebrow">SEVKİYAT PRO</p>
+<h1>Sevkiyat Takip Programı</h1>
+<p class="muted">Günlük sevkiyat ve aylık raporlama sistemine giriş yapın.</p>
+<label for="password">Şifre</label>
+<input id="password" type="password" inputmode="numeric" autocomplete="current-password" required autofocus placeholder="Şifrenizi girin">
+<button class="primary" type="submit">Giriş yap</button>
+<p id="login-error" role="alert" class="danger"></p>
+</form>
+<script>
+const form = document.getElementById('login-form');
+form.addEventListener('submit', async event => {
+    event.preventDefault();
+    const error = document.getElementById('login-error');
+    const button = form.querySelector('button');
+    button.disabled = true;
+    error.textContent = '';
+    try {
+        const response = await fetch('/login', {method:'PUT', headers:{'Content-Type':'application/json'}, body:JSON.stringify({password:document.getElementById('password').value})});
+        if (response.ok) { location.replace('/'); return; }
+        error.textContent = (await response.json()).error;
+    } catch { error.textContent = 'Bağlantı hatası. Programın çalıştığını kontrol edin.'; }
+    finally { button.disabled = false; }
+});
+</script>
+</body>
+</html>

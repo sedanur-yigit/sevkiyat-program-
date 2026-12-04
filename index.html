@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sevkiyat Pro</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+<div>
+<strong>SEVKİYAT <span>PRO</span>
+</strong>
+<small>Günlük sevkiyat • Aylık arşiv</small>
+</div>
+<div class="toolbar">
+<button data-action="catalogcustomers">Müşteri listesi</button>
+<button data-action="catalogproducts">Ürün listesi</button>
+<button id="import-excel">Geçmiş Excel aktar</button>
+<input id="import-file" type="file" accept=".xlsx" hidden>
+<button id="logout">Çıkış yap</button>
+<a href="/api/backup" class="button">Yedek indir</a>
+</div>
+</header>
+<div class="layout">
+<aside>
+<label for="month">Çalışma ayı</label>
+<input id="month" type="month">
+<button id="summary" class="nav">▤ Aylık toplam rapor</button>
+<div id="days">
+</div>
+</aside>
+<main>
+<div class="heading">
+<div>
+<div class="eyebrow">SEVKİYAT RAPORLAMA</div>
+<h1 id="title">
+</h1>
+<div id="status" role="status">
+</div>
+</div>
+<div id="actions" class="toolbar">
+</div>
+</div>
+<div id="metrics" class="metrics">
+</div>
+<div id="content">
+</div>
+</main>
+</div>
+<dialog id="history">
+<h2>Kayıt geçmişi</h2>
+<div id="versions">
+</div>
+<button onclick="document.getElementById('history').close()">Kapat</button>
+</dialog>
+<dialog id="catalog-dialog">
+<h2 id="catalog-title"></h2>
+<p class="muted">Listeden silmek eski sevkiyat kayıtlarını değiştirmez.</p>
+<div class="toolbar"><input id="catalog-name" placeholder="Yeni ad" style="flex:1"><button id="catalog-add" class="primary">Ekle</button></div>
+<div id="catalog-items"></div>
+<button onclick="document.getElementById('catalog-dialog').close()">Kapat</button>
+</dialog>
+<script src="/script.js">
+</script>
+</body>
+</html>

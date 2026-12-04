@@ -1,0 +1,267 @@
+:root {
+  font-family:Segoe UI,Arial,sans-serif;
+  color:#23374b;
+  background:#f2f5f9;
+  font-size:14px}
+* {
+  box-sizing:border-box}
+body {
+  margin:0}
+header {
+  height:76px;
+  background:#132a43;
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 28px}
+header strong {
+  font-size:24px;
+  letter-spacing:1px}
+header span {
+  color:#71c6c3}
+header small {
+  display:block;
+  color:#b8c8d8;
+  margin-top:4px}
+.layout {
+  display:grid;
+  grid-template-columns:225px minmax(0,1fr);
+  min-height:calc(100vh - 76px)}
+aside {
+  background:#fff;
+  border-right:1px solid #dbe3ed;
+  padding:20px 14px;
+  position:sticky;
+  top:0;
+  height:calc(100vh - 76px);
+  overflow:auto}
+label {
+  font-size:12px;
+  font-weight:600;
+  color:#516579;
+  display:block;
+  margin-bottom:5px}
+input,select {
+  width:100%;
+  border:1px solid #cfd9e5;
+  border-radius:5px;
+  padding:9px;
+  background:white;
+  color:#20364b;
+  font:inherit;
+  min-width:0}
+input:focus,select:focus {
+  outline:2px solid #70a6d3}
+button,.button {
+  font:inherit;
+  font-weight:600;
+  border:1px solid #d2deea;
+  background:white;
+  color:#23476a;
+  border-radius:6px;
+  padding:10px 14px;
+  cursor:pointer;
+  text-decoration:none;
+  display:inline-block}
+button:hover,.button:hover {
+  filter:brightness(.96)}
+button:disabled {
+  opacity:.5;
+  cursor:not-allowed}
+.primary {
+  background:#245a91;
+  color:white;
+  border-color:#245a91}
+.green {
+  background:#19734e;
+  color:#fff;
+  border-color:#19734e}
+.danger {
+  color:#a63838}
+.nav {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  width:100%;
+  text-align:left;
+  border:0;
+  margin-top:5px;
+  font-weight:500}
+.nav.active {
+  background:#e2edf9;
+  color:#184b80;
+  font-weight:700}
+.dot {
+  color:#21875e;
+  font-size:11px}
+.toolbar {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  align-items:center}
+main {
+  padding:26px;
+  min-width:0}
+.heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
+  margin-bottom:22px}
+h1 {
+  font-size:28px;
+  margin:5px 0}
+h2 {
+  font-size:18px;
+  margin:0}
+.eyebrow {
+  font-size:11px;
+  letter-spacing:1.4px;
+  color:#658097;
+  font-weight:700}
+#status {
+  font-size:13px;
+  color:#527386;
+  min-height:19px}
+.metrics {
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:12px;
+  margin-bottom:22px}
+.metric,.panel {
+  background:#fff;
+  border:1px solid #dce4ed;
+  border-radius:10px;
+  box-shadow:0 2px 5px #1d344a08}
+.metric {
+  padding:16px}
+.metric small {
+  display:block;
+  color:#647a8f;
+  margin-bottom:8px}
+.metric strong {
+  font-size:21px;
+  overflow-wrap:anywhere}
+.panel {
+  padding:18px;
+  margin-bottom:16px}
+.panelhead {
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  align-items:center;
+  margin-bottom:14px}
+.fields {
+  display:grid;
+  grid-template-columns:2fr 1.3fr 1fr;
+  gap:12px;
+  margin:12px 0}
+.weights {
+  grid-template-columns:repeat(4,1fr)}
+.tablewrap {
+  overflow-x:auto}
+table {
+  width:100%;
+  border-collapse:collapse;
+  font-size:13px}
+th {
+  background:#eaf0f7;
+  text-align:left;
+  color:#3a536d;
+  padding:10px;
+  white-space:nowrap}
+td {
+  border-bottom:1px solid #e1e7ee;
+  padding:7px 5px}
+td input,td select {
+  padding:7px;
+  border-radius:3px}
+td.num {
+  text-align:right;
+  font-variant-numeric:tabular-nums}
+tr.total {
+  font-weight:bold;
+  background:#eaf0f7}
+.empty {
+  padding:25px;
+  text-align:center;
+  color:#667e91}
+.muted {
+  color:#6d8193;
+  font-size:12px}
+.error {
+  color:#a63838!important}
+.notice {
+  background:#fff7df;
+  padding:12px;
+  border:1px solid #eddbad;
+  border-radius:7px;
+  margin:12px 0}
+dialog {
+  border:1px solid #dce4ed;
+  border-radius:12px;
+  max-width:90vw;
+  width:560px}
+dialog::backdrop {
+  background:#17283c88}
+@media(max-width:1000px) {
+  .metrics {
+  grid-template-columns:repeat(3,1fr)}
+.layout {
+  grid-template-columns:175px minmax(0,1fr)}
+main {
+  padding:15px}
+.fields.weights {
+  grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:650px) {
+  .layout {
+  display:block}
+aside {
+  position:static;
+  height:auto}
+#days {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  max-height:170px;
+  overflow:auto}
+.metrics {
+  grid-template-columns:repeat(2,1fr)}
+.fields {
+  grid-template-columns:1fr}
+header {
+  height:auto;
+  padding:15px}
+.toolbar {
+  gap:5px}
+}
+
+.catalog-row { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:8px 0; border-bottom:1px solid #dce4ed; }
+#catalog-items { max-height:350px; overflow:auto; margin:12px 0; }
+
+/* Fixed, equal-width measure columns, with horizontal scrolling on small screens. */
+.kizilkan-table { table-layout: fixed; min-width: 780px; margin-top: 12px; }
+.kizilkan-table th, .kizilkan-table td, .kizilkan-table td.num { text-align: center; padding: 10px 4px; border: 1px solid #dce4ed; }
+.kizilkan-table th:first-child { width: 100px; }
+.auto-option { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.auto-option input { width: auto; }
+input[readonly] { background: #edf5ef; }
+
+/* Login screen */
+.login-page { min-height:100vh; display:grid; place-items:center; padding:24px; background:linear-gradient(145deg,#132a43,#244d69); }
+.login-card { width:min(100%,440px); background:white; border-radius:16px; padding:36px; box-shadow:0 20px 60px #0003; }
+.login-symbol { display:grid; place-items:center; width:58px; height:58px; border-radius:12px; background:#132a43; color:#71c6c3; font-size:24px; font-weight:800; margin-bottom:24px; }
+.login-card h1 { font-size:26px; }
+.login-card label { margin-top:26px; }
+.login-card button { margin-top:16px; width:100%; }
+#login-error { min-height:18px; margin-bottom:0; }
+
+/* Monthly summary only: consistent column widths and header/value alignment. */
+.monthly-summary-table { table-layout: fixed; min-width: 1100px; }
+.monthly-summary-table .date-col { width: 118px; }
+.monthly-summary-table .status-col { width: 80px; }
+.monthly-summary-table th, .monthly-summary-table td { padding: 8px 6px; text-align: center; vertical-align: middle; white-space: nowrap; }
+.monthly-summary-table td.num { text-align: center; }
+.monthly-summary-table td button { padding: 8px 10px; white-space: nowrap; }
